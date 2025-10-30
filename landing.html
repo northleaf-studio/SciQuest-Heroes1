@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SciQuest Heroes — Explore, Play, Discover!</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #faf7ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* Header */
+        header {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #5A45FF;
+            text-transform: uppercase;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        nav a {
+            margin-left: 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #5A45FF;
+        }
+        .cta-btn {
+            margin-left: 30px;
+            padding: 10px 24px;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #FF964D, #FECF4F);
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .cta-btn:hover {
+            transform: translateY(-3px);
+        }
+        /* Hero section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 80px 40px 60px;
+            background: linear-gradient(135deg, #FDF4FF 0%, #FAE5F3 100%);
+        }
+        .hero-text {
+            flex: 1 1 380px;
+            padding: 20px;
+        }
+        .hero-text h1 {
+            font-size: 42px;
+            color: #5A45FF;
+            margin: 0 0 20px;
+            line-height: 1.2;
+        }
+        .hero-text p {
+            font-size: 18px;
+            margin: 0 0 30px;
+            max-width: 520px;
+            color: #555;
+        }
+        .primary-btn {
+            background: linear-gradient(45deg, #FF6B6B, #FFA56B);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 16px 34px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+        .hero-img {
+            flex: 1 1 380px;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero-img img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+        }
+        /* Features */
+        .features {
+            background-color: #ffffff;
+            padding: 70px 40px;
+            text-align: center;
+        }
+        .features h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #5A45FF;
+        }
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: #F5F0FF;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 20px;
+            color: #5A45FF;
+        }
+        .card p {
+            margin: 0;
+            font-size: 16px;
+            color: #555;
+            line-height: 1.4;
+        }
+        /* About section */
+        .about {
+            background-color: #FAE5F3;
+            padding: 70px 40px;
+        }
+        .about h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #D73BCF;
+            font-size: 32px;
+        }
+        .about p {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 18px;
+            color: #555;
+            text-align: center;
+        }
+        /* Footer */
+        .footer {
+            background-color: #5A45FF;
+            color: #ffffff;
+            padding: 50px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .footer h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+        .footer p {
+            max-width: 400px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .footer .links a {
+            display: block;
+            color: #FFF;
+            margin-bottom: 8px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .footer .links a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+            }
+            .hero-text h1 {
+                font-size: 34px;
+            }
+            .features {
+                padding: 50px 20px;
+            }
+            .about {
+                padding: 50px 20px;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            .cta-btn {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">SciQuest Heroes</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Stories</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <button class="cta-btn">Login</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Make your child the hero of their own science adventure</h1>
+            <p>Interactive comic stories, quizzes and games deliver personalised science adventures that spark curiosity and creativity. Let your child explore worlds of physics, biology, astronomy and more!</p>
+            <button class="primary-btn">Start your adventure</button>
+        </div>
+        <div class="hero-img">
+            <img src="e4a6943d-17f8-4944-833e-88d8f8138132.png" alt="Science adventure illustration">
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>What You'll Get</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Personalised Stories</h3>
+                <p>6–8 interactive panels featuring your child as the hero. Choose topics like magnetism, ecosystems and space!</p>
+            </div>
+            <div class="card">
+                <h3>Full Audio Narration</h3>
+                <p>Professional voice acting brings each adventure to life and keeps your child engaged from start to finish.</p>
+            </div>
+            <div class="card">
+                <h3>Quizzes & Games</h3>
+                <p>Earn badges and test comprehension with fun questions, puzzles and mini‑games after each story.</p>
+            </div>
+            <div class="card">
+                <h3>Printable Keepsake</h3>
+                <p>Download beautifully designed PDFs to collect or share with friends and family.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>Why SciQuest Heroes?</h2>
+        <p>We believe that learning science should be as exciting as the adventures your child dreams of. SciQuest Heroes combines storytelling with active learning to inspire wonder and curiosity, while ensuring a safe environment for every young explorer.</p>
+    </section>
+
+    <footer class="footer">
+        <div class="description">
+            <h3>About SciQuest Heroes</h3>
+            <p>Inspiring young minds to explore the wonders of science through interactive adventures, play and discovery. All content is age‑appropriate and child‑safe.</p>
+        </div>
+        <div class="links">
+            <h3>Quick Links</h3>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+        </div>
+    </footer>
+</body>
+</html>
